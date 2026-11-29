@@ -17,8 +17,8 @@
 
 params ["_display"];
 
-_display displayAddEventHandler ["KeyDown", LINKFUNC(handleKeyDown)];
-_display displayAddEventHandler ["KeyUp", LINKFUNC(handleKeyUp)];
+_display displayAddEventHandler ["KeyDown", {call FUNC(handleKeyDown)}];
+_display displayAddEventHandler ["KeyUp", {call FUNC(handleKeyUp)}];
 
 // Reset state left over from when the display was last open
 GVAR(moveCameraKeyHeld) = false;
