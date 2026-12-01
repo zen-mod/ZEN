@@ -53,7 +53,7 @@ private _index = _types find _entry;
 private _count = _counts param [_index, 0];
 
 // Ensure that the maximum load is not exceeded when adding items
-if (_amount > 0 && _mass > 0) then {
+if (_amount > 0 && {_mass > 0}) then {
     _amount = floor ((_maximumLoad - _currentLoad) / _mass) min _amount;
 };
 
