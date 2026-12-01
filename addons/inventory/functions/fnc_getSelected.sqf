@@ -9,8 +9,8 @@
  *
  * Return Value:
  * Selected <ARRAY>
- *   0: Item class name <STRING>
- *   1: Cargo entry (class name, or weapon items array for weapons) <STRING|ARRAY>
+ *   0: Item Class Name <STRING>
+ *   1: Cargo Entry (class name or weapon items array for weapons) <STRING|ARRAY>
  *   2: Mass <NUMBER>
  *
  * Example:
