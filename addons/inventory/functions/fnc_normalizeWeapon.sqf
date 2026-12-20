@@ -30,20 +30,21 @@ params [["_weapon", "", ["", []]]];
 private _cfgWeapons = configFile >> "CfgWeapons";
 
 if (_weapon isEqualType "") exitWith {
-    // Muzzle, pointer, optic, bipod
-    private _attachments = ["", "", "", ""];
+    private _weaponItems = [_weapon call BIS_fnc_baseWeapon, "", "", "", [], [], ""];
 
     {
-        private _index = ["muzzleslot", "pointerslot", "cowsslot", "underbarrelslot"] find toLower getText (_x >> "slot");
+        private _itemConfig = _cfgWeapons >> getText (_x >> "item");
+        private _itemType = getNumber (_itemConfig >> "ItemInfo" >> "type");
+
+        // Find the attachment's index in the array using its type
+        private _index = [TYPE_MUZZLE, TYPE_FLASHLIGHT, TYPE_OPTICS, TYPE_BIPOD] find _itemType;
 
         if (_index != -1) then {
-            _attachments set [_index, configName (_cfgWeapons >> getText (_x >> "item"))];
+            _weaponItems set [[1, 2, 3, 6] select _index, configName _itemConfig];
         };
     } forEach configProperties [_cfgWeapons >> _weapon >> "LinkedItems", "isClass _x"];
 
-    _attachments params ["_muzzle", "_pointer", "_optic", "_bipod"];
-
-    [_weapon call BIS_fnc_baseWeapon, _muzzle, _pointer, _optic, [], [], _bipod]
+    _weaponItems
 };
 
 // The secondary muzzle magazine element can be missing for weapons without a secondary muzzle
