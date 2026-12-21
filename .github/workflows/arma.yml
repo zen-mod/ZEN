@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout the source code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Validate Config
       run: python3 tools/config_style_checker.py
     - name: Validate Stringtables
@@ -19,7 +19,7 @@ jobs:
     - name: Validate Return Types
       run: python3 tools/return_checker.py
     - name: Check for BOM
-      uses: arma-actions/bom-check@master
+      uses: arma-actions/bom-check@v1
       with:
         path: 'addons'
 
@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout the source code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Lint (sqflint)
       uses: arma-actions/sqflint@master
       continue-on-error: true # No failure due to many false-positives
@@ -36,15 +36,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout the source code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Setup HEMTT
       uses: arma-actions/hemtt@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Authenticated API requests to avoid rate limits
+      with:
+        annotate: true
     - name: Run HEMTT build
       run: hemtt build
     - name: Rename build folder
       run: mv .hemttout/build .hemttout/@zen
     - name: Upload Artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: zen-${{ github.sha }}-nobin
         path: .hemttout/@*
