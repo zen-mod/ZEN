@@ -5,5 +5,5 @@ class EGVAR(context_menu,actions) {
         condition = QUOTE(_hoveredEntity call FUNC(canOpenMedicalMenu));
         statement = QUOTE(_hoveredEntity call FUNC(openMedicalMenu));
         priority = 51;
-    };  
+    };
 };

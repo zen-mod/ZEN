@@ -81,10 +81,10 @@ GVAR(spawnLargeObjectHandle) = (findDisplay IDD_RSCDISPLAYCURATOR) displayAddEve
     private _perpendicular = [0, 0, 1] vectorCrossProduct _direction;
 
     // Draw rectangle around helper object
-    private _corner1 = _position vectorAdd (_direction vectorMultiply  _length / 2) vectorAdd (_perpendicular vectorMultiply  _width / 2);
-    private _corner2 = _position vectorAdd (_direction vectorMultiply -_length / 2) vectorAdd (_perpendicular vectorMultiply  _width / 2);
+    private _corner1 = _position vectorAdd (_direction vectorMultiply _length / 2) vectorAdd (_perpendicular vectorMultiply _width / 2);
+    private _corner2 = _position vectorAdd (_direction vectorMultiply -_length / 2) vectorAdd (_perpendicular vectorMultiply _width / 2);
     private _corner3 = _position vectorAdd (_direction vectorMultiply -_length / 2) vectorAdd (_perpendicular vectorMultiply -_width / 2);
-    private _corner4 = _position vectorAdd (_direction vectorMultiply  _length / 2) vectorAdd (_perpendicular vectorMultiply -_width / 2);
+    private _corner4 = _position vectorAdd (_direction vectorMultiply _length / 2) vectorAdd (_perpendicular vectorMultiply -_width / 2);
 
     drawLine3D [_corner1, _corner2, _color];
     drawLine3D [_corner2, _corner3, _color];
@@ -95,11 +95,11 @@ GVAR(spawnLargeObjectHandle) = (findDisplay IDD_RSCDISPLAYCURATOR) displayAddEve
     private _arrowLength = 0.2 * _length;
     private _arrowWidth  = 0.2 * _width;
 
-    private _arrowEnd1 = _position vectorAdd (_direction vectorMultiply  _arrowLength);
+    private _arrowEnd1 = _position vectorAdd (_direction vectorMultiply _arrowLength);
     private _arrowEnd2 = _position vectorAdd (_direction vectorMultiply -_arrowLength);
     private _arrowMiddle = _position vectorAdd (_direction vectorMultiply 0.5 * _arrowLength);
 
     drawLine3D [_arrowEnd1, _arrowEnd2, _color];
-    drawLine3D [_arrowEnd1, _arrowMiddle vectorAdd (_perpendicular vectorMultiply  _arrowWidth), _color];
+    drawLine3D [_arrowEnd1, _arrowMiddle vectorAdd (_perpendicular vectorMultiply _arrowWidth), _color];
     drawLine3D [_arrowEnd1, _arrowMiddle vectorAdd (_perpendicular vectorMultiply -_arrowWidth), _color];
 }, 0, [_helper, _code, _length, _width, _color]] call CBA_fnc_addPerFrameHandler;

@@ -272,7 +272,7 @@ private _fnc_verifyListEntries = {
 
                 {
                     private _iMin = _min select _forEachIndex;
-                    
+
                     if (!isNil "_iMin") then {
                         _defaultValue set [_forEachIndex, _x max _iMin];
                     };
@@ -287,7 +287,7 @@ private _fnc_verifyListEntries = {
 
                 {
                     private _iMax = _max select _forEachIndex;
-                    
+
                     if (!isNil "_iMax") then {
                         _defaultValue set [_forEachIndex, _x min _iMax];
                     };

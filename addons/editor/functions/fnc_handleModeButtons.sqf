@@ -15,7 +15,6 @@
  * Public: No
  */
 
-
 params ["_ctrlButton"];
 
 private _display = ctrlParent _ctrlButton;
