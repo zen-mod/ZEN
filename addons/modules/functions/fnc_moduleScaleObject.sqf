@@ -40,5 +40,5 @@ if (isNull attachedTo _object) exitWith {
         [format [LLSTRING(ValueOutOfRange), OBJECT_SCALE_MIN, OBJECT_SCALE_MAX]] call EFUNC(common,showMessage);
     };
 
-    [QEGVAR(common,setObjectScale), [_object,  _scale], _object] call CBA_fnc_targetEvent;
+    [QEGVAR(common,setObjectScale), [_object, _scale], _object] call CBA_fnc_targetEvent;
 }, {}, _object] call EFUNC(dialog,create);

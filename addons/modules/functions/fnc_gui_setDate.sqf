@@ -148,8 +148,8 @@ private _fnc_changedDay = {
     private _offset = (ctrlPosition _ctrlSunrise select 2) * 0.5;
 
     if (_sunriseTime >= 0 && {_sunsetTime >= 0}) then {
-        _ctrlSunrisePos set [0, _sunriseTime / 24  * _width - _offset];
-        _ctrlSunsetPos set [0, _sunsetTime / 24  * _width - _offset];
+        _ctrlSunrisePos set [0, _sunriseTime / 24 * _width - _offset];
+        _ctrlSunsetPos set [0, _sunsetTime / 24 * _width - _offset];
         _ctrlNight1Pos set [2, _ctrlSunrisePos select 0];
         _ctrlNight2Pos set [0, (_ctrlSunsetPos select 0) + (_ctrlSunsetPos select 2)];
         _ctrlNight2Pos set [2, _width - (_ctrlNight2Pos select 0)];

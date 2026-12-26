@@ -15,14 +15,14 @@
  * Public: No
  */
 
- {
-     if (isNull isVehicleCargo _x) then {
-         // Not being carried
-         if (getVehicleCargo _x isNotEqualTo []) then {
-             _x setVehicleCargo objNull;
-         };
-     } else {
-         // Being carried
-         objNull setVehicleCargo _x;
-     };
- } forEach _this;
+{
+    if (isNull isVehicleCargo _x) then {
+        // Not being carried
+        if (getVehicleCargo _x isNotEqualTo []) then {
+            _x setVehicleCargo objNull;
+        };
+    } else {
+        // Being carried
+        objNull setVehicleCargo _x;
+    };
+} forEach _this;

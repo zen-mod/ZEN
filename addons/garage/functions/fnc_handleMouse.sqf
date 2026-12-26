@@ -36,8 +36,8 @@ if (_mouseLMB isNotEqualTo []) then {
     GVAR(helperPos) = [GVAR(helperPos), _deltaX * _vehicleSize, GVAR(camYaw) - 90] call BIS_fnc_relPos;
     GVAR(helperPos) = [
         [0, 0, ((GVAR(helperPos) select 2) - _deltaY * _vehicleSize) max _vehicleZ1 min _vehicleZ2],
-        ([0,0,0] distance2D GVAR(helperPos)) min _vehicleSize,
-        [0,0,0] getDir GVAR(helperPos)
+        ([0, 0, 0] distance2D GVAR(helperPos)) min _vehicleSize,
+        [0, 0, 0] getDir GVAR(helperPos)
     ] call BIS_fnc_relPos;
 
     GVAR(helperPos) set [2, (GVAR(helperPos) select 2) max (_vehicleZ1 + 0.2)];
@@ -53,8 +53,8 @@ if (_mouseRMB isNotEqualTo []) then {
 
     GVAR(helperPos) = [
         [0, 0, GVAR(helperPos) select 2],
-        [0,0,0] distance2D GVAR(helperPos),
-        ([0,0,0] getDir GVAR(helperPos)) - _deltaX * 360
+        [0, 0, 0] distance2D GVAR(helperPos),
+        ([0, 0, 0] getDir GVAR(helperPos)) - _deltaX * 360
     ] call BIS_fnc_relPos;
     GVAR(camYaw) = GVAR(camYaw) - _deltaX * 360;
     GVAR(camPitch) = (GVAR(camPitch) - _deltaY * 100) max -89 min 89;
