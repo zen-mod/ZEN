@@ -33,9 +33,7 @@ params ["_logic"];
 
         [_destroyer] call EFUNC(common,updateEditableObjects);
 
-        {
-            deleteVehicle _x;
-        } forEach nearestObjects [[0, 0, 0], ["Land_Destroyer_01_Boat_Rack_01_Base_F", "Land_Destroyer_01_hull_base_F", "ShipFlag_US_F"], 300, true];
+        deleteVehicle nearestObjects [[0, 0, 0], ["Land_Destroyer_01_Boat_Rack_01_Base_F", "Land_Destroyer_01_hull_base_F", "ShipFlag_US_F"], 300, true];
 
         _destroyer addEventHandler ["Deleted", {
             params ["_destroyer"];

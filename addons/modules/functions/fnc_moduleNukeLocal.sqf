@@ -261,7 +261,7 @@ if (_colorCorrections) then {
 }, _wave, 10] call CBA_fnc_waitAndExecute;
 
 [{
-    {deleteVehicle _x} forEach _this;
+    deleteVehicle _this;
 }, [_top1, _top2], 2] call CBA_fnc_waitAndExecute;
 
 [{
@@ -388,7 +388,7 @@ if (_colorCorrections) then {
             _ash setDropInterval 0.01;
 
             [{
-                {deleteVehicle _x} forEach _this;
+                deleteVehicle _this;
             }, _this, 20] call CBA_fnc_waitAndExecute;
         }, _this, 2] call CBA_fnc_waitAndExecute;
     }, [_source, _cone, _smoke, _wave], 12] call CBA_fnc_waitAndExecute;
