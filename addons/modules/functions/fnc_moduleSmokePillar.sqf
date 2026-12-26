@@ -202,7 +202,7 @@ params ["_logic"];
         params ["_logic"];
 
         private _particleSources = _logic getVariable [QGVAR(particleSources), []];
-        {deleteVehicle _x} forEach _particleSources;
+        deleteVehicle _particleSources;
     }];
 
     _logic setVariable [QEGVAR(attributes,disabled), true, true];

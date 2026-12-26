@@ -111,7 +111,7 @@ _waypoint setWaypointCombatMode "BLUE";
 _waypoint setWaypointSpeed _speed;
 
 // Delete aircrafts, crews, and group once end waypoint is reached
-_waypoint setWaypointStatements ["true", "private _group = group this; private _aircrafts = []; {_aircrafts pushBackUnique vehicle _x; deleteVehicle _x} forEach thisList; {deleteVehicle _x} forEach _aircrafts; deleteGroup _group"];
+_waypoint setWaypointStatements ["true", "private _group = group this; private _aircrafts = []; {_aircrafts pushBackUnique vehicle _x; deleteVehicle _x} forEach thisList; deleteVehicle _aircrafts; deleteGroup _group"];
 
 // Add aircrafts to curators
 [_aircrafts] call EFUNC(common,updateEditableObjects);

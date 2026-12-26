@@ -28,7 +28,7 @@
 
 #define CLEANUP_PLANE \
     private _group = group _plane; \
-    {deleteVehicle _x} forEach units _group; \
+    deleteVehicle units _group; \
     deleteVehicle _plane; \
     deleteGroup _group
 

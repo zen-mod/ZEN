@@ -58,7 +58,7 @@ if (isNil "_effects") then {
     ];
 
     [_logic, "Deleted", {
-        {deleteVehicle _x} forEach _thisArgs;
+        deleteVehicle _thisArgs;
     }, _effects] call CBA_fnc_addBISEventHandler;
 
     _logic setVariable [QGVAR(fireEffects), _effects];

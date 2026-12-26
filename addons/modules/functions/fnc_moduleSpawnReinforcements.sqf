@@ -111,7 +111,7 @@ if (_infantryBehaviour > 0) then {
 // Add waypoint to make vehicle return to spawn position and despawn if needed
 if (_despawnVehicle) then {
     private _waypoint = _vehicleGroup addWaypoint [_spawnPosition, WAYPOINT_RADIUS];
-    _waypoint setWaypointStatements ["true", "deleteVehicle vehicle this; {deleteVehicle _x} forEach thisList"];
+    _waypoint setWaypointStatements ["true", "deleteVehicle vehicle this; deleteVehicle thisList"];
     _waypoint setWaypointTimeout [5, 7.5, 10];
 } else {
     // Otherwise make aircraft stay around the LZ and provide air support

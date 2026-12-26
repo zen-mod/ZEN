@@ -33,9 +33,7 @@ params ["_logic"];
 
         [_carrier] call EFUNC(common,updateEditableObjects);
 
-        {
-            deleteVehicle _x;
-        } forEach nearestObjects [[0, 0, 0], ["Land_Carrier_01_hull_GEO_Base_F", "Land_Carrier_01_hull_base_F", "DynamicAirport_01_F"], 300, true];
+        deleteVehicle nearestObjects [[0, 0, 0], ["Land_Carrier_01_hull_GEO_Base_F", "Land_Carrier_01_hull_base_F", "DynamicAirport_01_F"], 300, true];
 
         _carrier addEventHandler ["Deleted", {
             params ["_carrier"];

@@ -62,11 +62,9 @@ private _cameraDir = _unit vectorWorldToModel vectorDir curatorCamera;
         }, {
             params ["_unit", "", "", "_cameraPos", "_cameraDir"];
 
-            if (!isNull _unit) then {
+            // Set new camera position unless it should remain unchanged
+            if (!isNull _unit && {GVAR(cameraExitPosition) != CAMERA_EXIT_UNCHANGED}) then {
                 private _params = switch (GVAR(cameraExitPosition)) do {
-                    case CAMERA_EXIT_UNCHANGED: {
-                        // Do nothing. Camera position remains unchanged
-                    };
                     case CAMERA_EXIT_RELATIVE: {
                         [_unit modelToWorld _cameraPos, _unit vectorModelToWorld _cameraDir]
                     };
@@ -82,10 +80,8 @@ private _cameraDir = _unit vectorWorldToModel vectorDir curatorCamera;
                     };
                 };
 
-                if (!isNil "_params") then {
-                    private _curator = getAssignedCuratorLogic player;
-                    _curator setVariable ["bis_fnc_moduleCuratorSetCamera_params", _params];
-                };
+                private _curator = getAssignedCuratorLogic player;
+                _curator setVariable ["bis_fnc_moduleCuratorSetCamera_params", _params];
             };
 
             objNull remoteControl _unit;
