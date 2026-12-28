@@ -82,7 +82,7 @@ private _animations = switch (_animationType) do {
             ["HubStandingUB_idle1", "HubStandingUB_idle2", "HubStandingUB_idle3", "HubStandingUB_move1"],
             ["HubStandingUC_idle1", "HubStandingUC_idle2", "HubStandingUC_idle3", "HubStandingUC_move1", "HubStandingUC_move2"],
             ["HubBriefing_think"],
-            ["Acts_AidlPercMstpSnonWnonDnon_warmup_1_loop","Acts_AidlPercMstpSnonWnonDnon_warmup_2_loop", "Acts_AidlPercMstpSnonWnonDnon_warmup_8_loop"]
+            ["Acts_AidlPercMstpSnonWnonDnon_warmup_1_loop", "Acts_AidlPercMstpSnonWnonDnon_warmup_2_loop", "Acts_AidlPercMstpSnonWnonDnon_warmup_8_loop"]
         ]
     };
     case 9: { // STAND_PISTOL_1, STAND_PISTOL_2, STAND_PISTOL_3, STAND_PISTOL_4

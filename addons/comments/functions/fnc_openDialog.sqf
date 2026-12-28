@@ -61,18 +61,18 @@ private _dialogTitle = [
         true
     ]
 ], {
-        params ["_values", "_args"];
-        _values params ["_title", "_tooltip", "_color", "_lockPosition"];
-        _args params ["_id", "_position"];
+    params ["_values", "_args"];
+    _values params ["_title", "_tooltip", "_color", "_lockPosition"];
+    _args params ["_id", "_position"];
 
-        if (_id == "") exitWith {
-            [_position, _title, _tooltip, _color, profileName, _lockPosition] call FUNC(createComment);
-        };
+    if (_id == "") exitWith {
+        [_position, _title, _tooltip, _color, profileName, _lockPosition] call FUNC(createComment);
+    };
 
-        // The comment may have been deleted while the dialog was open
-        if !(_id in GVAR(comments)) exitWith {};
+    // The comment may have been deleted while the dialog was open
+    if !(_id in GVAR(comments)) exitWith {};
 
-        // Only update the fields that are in the dialog
-        // The comment could have moved while the dialog was open and the creator remains unchanged
-        [_id, nil, _title, _tooltip, _color, nil, _lockPosition] call FUNC(updateComment);
+    // Only update the fields that are in the dialog
+    // The comment could have moved while the dialog was open and the creator remains unchanged
+    [_id, nil, _title, _tooltip, _color, nil, _lockPosition] call FUNC(updateComment);
 }, {}, [_id, _position]] call EFUNC(dialog,create);

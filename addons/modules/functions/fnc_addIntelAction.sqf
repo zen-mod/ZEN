@@ -154,7 +154,7 @@ if (_actionType == 1 && {isClass (configFile >> "CfgPatches" >> "ace_interact_me
                 playSound selectRandom _actionSounds;
 
                 private _nextDelay = random [MIN_SOUND_DELAY, MID_SOUND_DELAY, MAX_SOUND_DELAY];
-                _object setVariable [QGVAR(nextTickForSound), _ticks + ceil (_maxTicks  * _nextDelay / _duration)];
+                _object setVariable [QGVAR(nextTickForSound), _ticks + ceil (_maxTicks * _nextDelay / _duration)];
             };
         },
         {
@@ -170,7 +170,7 @@ if (_actionType == 1 && {isClass (configFile >> "CfgPatches" >> "ace_interact_me
             _object setVariable [QGVAR(nextTickForSound), nil];
         },
         {
-             params ["_object"];
+            params ["_object"];
             _object setVariable [QGVAR(nextTickForSound), nil];
         },
         [_title, _text, _actionSounds, _duration, _share, _delete, _fnc_addIntel],
